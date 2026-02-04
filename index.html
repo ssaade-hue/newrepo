@@ -74,7 +74,7 @@
     <div id='map'></div>
     <script type="text/javascript">
         mapboxgl.accessToken =
-            'pk.eyJ1IjoiamFrb2J6aGFvIiwiYSI6ImNpcms2YWsyMzAwMmtmbG5icTFxZ3ZkdncifQ.P9MBej1xacybKcDN_jehvw';
+            'pk.eyJ1Ijoia2lsbGlja3MiLCJhIjoiY21sOGh2c3VvMDh0cDNlb2w1b3VpaThldyJ9._PXrI0f55UD4Mn1uABpPaA';
         let map = new mapboxgl.Map({
             container: 'map', // container ID
             style: 'mapbox://styles/mapbox/dark-v10',
@@ -84,41 +84,80 @@
 
         map.on('load', () => { //simplifying the function statement: arrow with brackets to define a function
 
-            map.addSource('uw-tiles', {
+            map.addSource('mapnik-tiles', {
                 'type': 'raster',
                 'tiles': [
-                    'assets/uw/{z}/{x}/{y}.png'
+                    'assets/mapnik/{z}/{x}/{y}.png'
                 ],
                 'tileSize': 256,
                 'attribution': 'Map tiles designed by Bo Zhao</a>'
             });
 
-            map.addSource('lgbtq-tiles', {
+            map.addSource('lightrail-tiles', {
                 'type': 'raster',
                 'tiles': [
-                    'assets/lgbtq/{z}/{x}/{y}.png'
+                    'assets/lightrail/{z}/{x}/{y}.png'
                 ],
                 'tileSize': 256,
                 'attribution': 'Map tiles designed by Bo Zhao'
             });
 
             map.addLayer({
-                'id': 'uw',
+                'id': 'mapnik',
                 'type': 'raster',
                 'layout': {
                     'visibility': 'none'
                 },
-                'source': 'uw-tiles'
+                'source': 'mapnik-tiles'
             });
 
             map.addLayer({
-                'id': 'lgbtq',
+                'id': 'lightrail',
                 'type': 'raster',
                 'layout': {
                     'visibility': 'none'
                 },
-                'source': 'lgbtq-tiles'
+                'source': 'lightrail-tiles'
             });
+  map.addSource('lashape-tiles', {
+    type: 'raster',
+    tiles: [
+      'assets/lashape/{z}/{x}/{y}.png'
+    ],
+    tileSize: 256,
+    attribution: 'Map tiles designed by Bo Zhao'
+  });
+
+  map.addLayer({
+    id: 'lashape',
+    type: 'raster',
+    source: 'lashape-tiles',
+    layout: {
+      // 'visibility': 'none'
+      // Uncomment the line above to hide this layer on initial load.
+      // This is useful when you add multiple tile layers.
+    }
+  });
+
+  map.addSource('newyorkshape-tiles', {
+    type: 'raster',
+    tiles: [
+      'assets/newyorkshape/{z}/{x}/{y}.png'
+    ],
+    tileSize: 256,
+    attribution: 'Map tiles designed by Bo Zhao'
+  });
+
+  map.addLayer({
+    id: 'newyorkshape',
+    type: 'raster',
+    source: 'newyorkshape-tiles',
+    layout: {
+      // 'visibility': 'none'
+      // Uncomment the line above to hide this layer on initial load.
+      // This is useful when you add multiple tile layers.
+    }
+  });
 
         });
 
@@ -126,12 +165,12 @@
         // After the last frame rendered before the map enters an "idle" state.
         map.on('idle', () => {
             // If these two layers were not added to the map, abort
-            if (!map.getLayer('uw') || !map.getLayer('lgbtq')) {
+            if (!map.getLayer('mapnik') || !map.getLayer('lightrail')) {
                 return;
             }
 
             // Enumerate ids of the layers.
-            const toggleableLayerIds = ['uw', 'lgbtq'];
+            const toggleableLayerIds = ['mapnik', 'lightrail', 'lashape', 'newyorkshape'];
 
             // Set up the corresponding toggle button for each layer.
             for (const id of toggleableLayerIds) {
